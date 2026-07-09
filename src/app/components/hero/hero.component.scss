@@ -1,0 +1,45 @@
+@use 'styles/variables' as vars;
+@use 'styles/mixins' as mix;
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  padding-top: vars.$header-height;
+}
+
+.hero__content {
+  max-width: 720px;
+  @include mix.container;
+}
+
+.hero__title {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  color: vars.$color-white;
+  margin-bottom: vars.$spacing-sm;
+}
+
+.hero__subtitle {
+  font-size: 1.125rem;
+  color: vars.$color-gray-light;
+  margin-bottom: vars.$spacing-lg;
+  max-width: 42ch;
+}
+
+.hero__cta {
+  display: inline-block;
+  background-color: vars.$color-red-accent;
+  color: vars.$color-white;
+  font-weight: 700;
+  padding: 1rem 2rem;
+  border-radius: vars.$radius-md;
+  font-size: 1rem;
+  transition: background-color 0.2s ease-out, transform 0.2s ease-out;
+
+  &:hover {
+    background-color: vars.$color-red-accent-dark;
+    transform: translateY(-2px);
+  }
+}

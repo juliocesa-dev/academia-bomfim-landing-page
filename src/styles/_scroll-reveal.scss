@@ -1,0 +1,32 @@
+// Base classes toggled by ScrollRevealDirective (src/app/shared/directives).
+// Kept global (rather than per-component) since the directive applies the
+// same two class names everywhere.
+
+.scroll-reveal-fade-in {
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+
+  &.is-visible {
+    opacity: 1;
+  }
+}
+
+.scroll-reveal-slide-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+
+  &.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal-fade-in,
+  .scroll-reveal-slide-up {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}

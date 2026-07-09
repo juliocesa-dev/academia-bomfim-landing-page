@@ -1,0 +1,14 @@
+<section
+  class="hero"
+  [style.background-image]="'linear-gradient(180deg, rgba(13,13,13,0.55), rgba(13,13,13,0.85)), url(' + hero.backgroundImageUrl + ')'"
+  role="img"
+  [attr.aria-label]="hero.headline"
+>
+  <div class="hero__content" appScrollReveal="slide-up">
+    <h1 class="hero__title">{{ hero.headline }}</h1>
+    <p class="hero__subtitle">{{ hero.subheadline }}</p>
+    <a class="hero__cta" [href]="ctaUrl" target="_blank" rel="noopener" [attr.aria-label]="hero.ctaLabel">
+      {{ hero.ctaLabel }}
+    </a>
+  </div>
+</section>

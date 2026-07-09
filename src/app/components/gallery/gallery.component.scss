@@ -1,0 +1,124 @@
+@use 'styles/variables' as vars;
+@use 'styles/mixins' as mix;
+
+.gallery {
+  background-color: vars.$color-bg;
+  @include mix.section-padding;
+}
+
+.gallery__container {
+  @include mix.container;
+}
+
+.gallery__title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: vars.$color-text;
+}
+
+.gallery__subtitle {
+  color: vars.$color-text-muted;
+  margin-bottom: vars.$spacing-xl;
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: vars.$spacing-sm;
+
+  @include mix.tablet-up {
+    grid-template-columns: repeat(3, 1fr);
+    gap: vars.$spacing-md;
+  }
+}
+
+.gallery__item {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 1px solid vars.$color-border;
+  border-radius: vars.$radius-md;
+  overflow: hidden;
+  cursor: pointer;
+  background: none;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease-out;
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.05);
+  }
+
+  &:focus-visible {
+    outline: 2px solid vars.$color-red-accent;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__item img {
+    transition: none;
+  }
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(13, 13, 13, 0.9);
+  padding: vars.$spacing-md;
+}
+
+.lightbox__image {
+  max-width: min(90vw, 1000px);
+  max-height: 85vh;
+  border-radius: vars.$radius-md;
+  object-fit: contain;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: vars.$spacing-md;
+  right: vars.$spacing-md;
+  background: none;
+  border: none;
+  color: vars.$color-white;
+  font-size: 2.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: vars.$color-white;
+  font-size: 2rem;
+  line-height: 1;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &--prev {
+    left: vars.$spacing-md;
+  }
+
+  &--next {
+    right: vars.$spacing-md;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+}

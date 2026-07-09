@@ -1,0 +1,81 @@
+@use 'styles/variables' as vars;
+@use 'styles/mixins' as mix;
+
+.faq {
+  background-color: vars.$color-bg-alt;
+  @include mix.section-padding;
+}
+
+.faq__container {
+  max-width: 800px;
+  @include mix.container;
+}
+
+.faq__title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: vars.$spacing-xl;
+}
+
+.faq__item {
+  border-bottom: 1px solid vars.$color-border;
+}
+
+.faq__question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: vars.$spacing-sm;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: vars.$spacing-sm 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq__icon {
+  flex-shrink: 0;
+  color: vars.$color-red-accent;
+  font-size: 1.4rem;
+  transition: transform 0.2s ease-out;
+
+  &--open {
+    transform: rotate(45deg);
+  }
+}
+
+.faq__answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease-out;
+
+  p {
+    overflow: hidden;
+    color: vars.$color-text-muted;
+    padding-bottom: 0;
+  }
+
+  &--open {
+    grid-template-rows: 1fr;
+
+    p {
+      padding-bottom: vars.$spacing-sm;
+    }
+  }
+}
+
+// grid-template-rows animation needs the row's direct child wrapped so
+// overflow:hidden can clip it — .faq__answer is display:grid itself,
+// so its single <p> child acts as the clipped row content.
+.faq__answer > p {
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__answer,
+  .faq__icon {
+    transition: none;
+  }
+}

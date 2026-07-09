@@ -1,0 +1,63 @@
+@use 'styles/variables' as vars;
+@use 'styles/mixins' as mix;
+
+.footer {
+  background-color: vars.$color-bg-alt;
+  border-top: 1px solid vars.$color-border;
+  padding-block: vars.$spacing-xl vars.$spacing-md;
+}
+
+.footer__container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$spacing-lg;
+  margin-bottom: vars.$spacing-lg;
+  @include mix.container;
+
+  @include mix.desktop-up {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.footer__brand img {
+  height: 70px;
+  width: auto;
+  margin-bottom: vars.$spacing-xs;
+}
+
+.footer__brand p,
+.footer__contact p {
+  color: vars.$color-text-muted;
+  font-size: 0.9rem;
+}
+
+.footer__links ul {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$spacing-xs;
+}
+
+.footer__links a,
+.footer__social a {
+  color: vars.$color-text;
+  font-size: 0.9rem;
+
+  &:hover {
+    color: vars.$color-red-accent;
+  }
+}
+
+.footer__social {
+  display: flex;
+  gap: vars.$spacing-sm;
+  margin-top: vars.$spacing-xs;
+}
+
+.footer__copyright {
+  text-align: center;
+  color: vars.$color-text-muted;
+  font-size: 0.8rem;
+  padding-top: vars.$spacing-md;
+  border-top: 1px solid vars.$color-border;
+  @include mix.container;
+}

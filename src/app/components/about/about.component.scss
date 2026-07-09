@@ -1,0 +1,62 @@
+@use 'styles/variables' as vars;
+@use 'styles/mixins' as mix;
+
+.about {
+  background-color: vars.$color-bg-alt;
+  @include mix.section-padding;
+}
+
+.about__container {
+  @include mix.container;
+}
+
+.about__title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: vars.$spacing-sm;
+  color: vars.$color-red-accent;
+}
+
+.about__text {
+  max-width: 65ch;
+  color: vars.$color-text-muted;
+  margin-bottom: vars.$spacing-xl;
+  font-size: 1.05rem;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$spacing-md;
+
+  @include mix.tablet-up {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mix.desktop-up {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.about__card {
+  background-color: vars.$color-surface;
+  border: 1px solid vars.$color-border;
+  border-radius: vars.$radius-lg;
+  padding: vars.$spacing-md;
+  box-shadow: 0 4px 16px rgba(13, 13, 13, 0.06);
+}
+
+.about__icon {
+  display: inline-flex;
+  color: vars.$color-red-accent;
+  margin-bottom: vars.$spacing-sm;
+}
+
+.about__card-title {
+  font-size: 1.1rem;
+  margin-bottom: vars.$spacing-xs;
+}
+
+.about__card-text {
+  color: vars.$color-text-muted;
+  font-size: 0.95rem;
+}

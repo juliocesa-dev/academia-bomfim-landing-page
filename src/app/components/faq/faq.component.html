@@ -1,0 +1,30 @@
+<section class="faq" id="faq">
+  <div class="faq__container">
+    <h2 class="faq__title" appScrollReveal="fade-in">Perguntas frequentes</h2>
+
+    <div class="faq__list">
+      @for (item of faqItems; track item.question; let i = $index) {
+        <div class="faq__item" appScrollReveal="fade-in" [revealDelay]="i * 60">
+          <button
+            class="faq__question"
+            type="button"
+            [attr.aria-expanded]="openIndex() === i"
+            [attr.aria-controls]="'faq-panel-' + i"
+            (click)="toggle(i)"
+          >
+            {{ item.question }}
+            <span class="faq__icon" [class.faq__icon--open]="openIndex() === i" aria-hidden="true">+</span>
+          </button>
+          <div
+            class="faq__answer"
+            [id]="'faq-panel-' + i"
+            [class.faq__answer--open]="openIndex() === i"
+            [attr.aria-hidden]="openIndex() !== i"
+          >
+            <p>{{ item.answer }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

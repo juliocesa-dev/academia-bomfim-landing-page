@@ -1,0 +1,40 @@
+@use 'variables' as vars;
+
+// Mobile-first responsive breakpoints — write base styles unprefixed,
+// then progressively enhance for larger viewports.
+@mixin tablet-up {
+  @media (min-width: vars.$breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media (min-width: vars.$breakpoint-desktop) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: vars.$max-content-width;
+  margin-inline: auto;
+  padding-inline: vars.$spacing-sm;
+
+  @include tablet-up {
+    padding-inline: vars.$spacing-lg;
+  }
+}
+
+@mixin section-padding {
+  padding-block: vars.$spacing-xl;
+
+  @include desktop-up {
+    padding-block: vars.$spacing-xxl;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

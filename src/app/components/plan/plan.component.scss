@@ -1,0 +1,87 @@
+@use 'styles/variables' as vars;
+@use 'styles/mixins' as mix;
+
+.plan {
+  background-color: vars.$color-bg-alt;
+  @include mix.section-padding;
+}
+
+.plan__container {
+  text-align: center;
+  @include mix.container;
+}
+
+.plan__title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: vars.$color-text;
+}
+
+.plan__subtitle {
+  color: vars.$color-text-muted;
+  margin-bottom: vars.$spacing-xl;
+}
+
+.plan__card {
+  max-width: 420px;
+  margin-inline: auto;
+  background-color: vars.$color-surface;
+  border: 2px solid vars.$color-red-accent;
+  border-radius: vars.$radius-lg;
+  padding: vars.$spacing-lg;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(13, 13, 13, 0.08);
+}
+
+.plan__name {
+  text-align: center;
+  font-size: 1.3rem;
+  margin-bottom: vars.$spacing-sm;
+}
+
+.plan__price {
+  text-align: center;
+  font-family: vars.$font-heading;
+  font-size: 3rem;
+  color: vars.$color-red-accent;
+  margin-bottom: vars.$spacing-md;
+}
+
+.plan__period {
+  font-size: 1.1rem;
+  font-family: vars.$font-body;
+  color: vars.$color-text-muted;
+}
+
+.plan__features {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$spacing-sm;
+  margin-bottom: vars.$spacing-lg;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: vars.$spacing-xs;
+    color: vars.$color-text;
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: vars.$color-red-accent;
+  }
+}
+
+.plan__cta {
+  display: block;
+  text-align: center;
+  background-color: vars.$color-red-accent;
+  color: vars.$color-white;
+  font-weight: 700;
+  padding: 1rem;
+  border-radius: vars.$radius-md;
+  transition: background-color 0.2s ease-out;
+
+  &:hover {
+    background-color: vars.$color-red-accent-dark;
+  }
+}

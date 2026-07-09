@@ -1,0 +1,92 @@
+@use 'styles/variables' as vars;
+@use 'styles/mixins' as mix;
+
+.contact {
+  background-color: vars.$color-bg;
+  @include mix.section-padding;
+}
+
+.contact__container {
+  @include mix.container;
+}
+
+.contact__title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: vars.$spacing-xl;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$spacing-lg;
+
+  @include mix.desktop-up {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: vars.$spacing-md;
+}
+
+.contact__item {
+  display: flex;
+  gap: vars.$spacing-sm;
+  align-items: flex-start;
+  color: vars.$color-text-muted;
+
+  svg {
+    flex-shrink: 0;
+    color: vars.$color-red-accent;
+    margin-top: 0.15rem;
+  }
+
+  a:hover {
+    color: vars.$color-red-accent;
+  }
+}
+
+.contact__whatsapp {
+  align-self: flex-start;
+  background-color: vars.$color-red-accent;
+  color: vars.$color-white;
+  font-weight: 700;
+  padding: 0.85rem 1.5rem;
+  border-radius: vars.$radius-md;
+  transition: background-color 0.2s ease-out;
+
+  &:hover {
+    background-color: vars.$color-red-accent-dark;
+  }
+}
+
+.contact__social {
+  display: flex;
+  gap: vars.$spacing-sm;
+
+  a {
+    display: inline-flex;
+    color: vars.$color-text;
+
+    &:hover {
+      color: vars.$color-red-accent;
+    }
+  }
+}
+
+.contact__map {
+  min-height: 320px;
+  border-radius: vars.$radius-lg;
+  overflow: hidden;
+  border: 1px solid vars.$color-border;
+  box-shadow: 0 4px 16px rgba(13, 13, 13, 0.06);
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    border: 0;
+  }
+}

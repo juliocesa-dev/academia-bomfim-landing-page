@@ -1,1 +1,27 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'styles/reset';
+@use 'styles/variables' as vars;
+@use 'styles/scroll-reveal';
+
+:root {
+  --color-black: #{vars.$color-black};
+  --color-black-soft: #{vars.$color-black-soft};
+  --color-white: #{vars.$color-white};
+  --color-red-accent: #{vars.$color-red-accent};
+  --font-heading: #{vars.$font-heading};
+  --font-body: #{vars.$font-body};
+}
+
+body {
+  background-color: vars.$color-bg;
+  color: vars.$color-text;
+  font-family: vars.$font-body;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: vars.$font-heading;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}

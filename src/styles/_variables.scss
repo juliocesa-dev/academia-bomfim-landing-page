@@ -1,0 +1,44 @@
+// Design tokens for Academia Bomfim. Single source of truth for colors,
+// typography and spacing — every component .scss should @use this instead
+// of hardcoding hex values or pixel sizes.
+
+// Raw palette
+$color-black: #0d0d0d;
+$color-black-soft: #1a1a1a;
+$color-white: #ffffff;
+$color-gray-light: #f2f2f2;
+$color-gray-mid: #8a8a8a;
+$color-red-accent: #e11b22;
+$color-red-accent-dark: #b3151b;
+
+// Semantic tokens — light theme, white-predominant.
+// Components should prefer these over the raw palette above so a future
+// theme change stays a one-file edit.
+$color-bg: $color-white; // default section background
+$color-bg-alt: #f5f5f5; // alternate section background (subtle off-white banding)
+$color-surface: $color-white; // card/panel background sitting on $color-bg-alt
+$color-text: $color-black; // primary text
+$color-text-muted: #5a5a5a; // secondary/muted text — darker than $color-gray-mid for AA contrast on white
+$color-border: rgba(13, 13, 13, 0.08); // hairline borders/dividers on light backgrounds
+
+// Typography
+$font-heading: 'Bebas Neue', 'Impact', sans-serif;
+$font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+// Spacing scale
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2.5rem;
+$spacing-xl: 4rem;
+$spacing-xxl: 6rem;
+
+// Breakpoints (mobile-first, used by mixins.scss)
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+
+// Layout
+$header-height: 72px;
+$max-content-width: 1200px;
+$radius-md: 8px;
+$radius-lg: 16px;

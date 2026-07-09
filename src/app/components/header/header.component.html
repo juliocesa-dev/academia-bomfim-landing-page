@@ -1,0 +1,33 @@
+<header class="header">
+  <div class="header__inner">
+    <a class="header__logo" href="#inicio" (click)="closeMenu()">
+      <img [src]="site.logoPath" [alt]="site.gymName" width="85" height="64" />
+    </a>
+
+    <nav class="header__nav" [class.header__nav--open]="isMenuOpen()" id="mobile-nav">
+      <ul>
+        @for (link of navLinks; track link.href) {
+          <li>
+            <a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+      <a class="header__cta" [href]="ctaUrl" target="_blank" rel="noopener" aria-label="Agende sua aula pelo WhatsApp">
+        Agende sua aula
+      </a>
+    </nav>
+
+    <button
+      class="header__toggle"
+      type="button"
+      [attr.aria-expanded]="isMenuOpen()"
+      aria-controls="mobile-nav"
+      aria-label="Abrir menu de navegação"
+      (click)="toggleMenu()"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>

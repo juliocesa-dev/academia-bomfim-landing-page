@@ -1,0 +1,23 @@
+<section class="testimonials" id="depoimentos">
+  <div class="testimonials__container">
+    <h2 class="testimonials__title" appScrollReveal="fade-in">O que dizem nossos alunos</h2>
+
+    <div class="testimonials__grid">
+      @for (testimonial of testimonials; track testimonial.name; let i = $index) {
+        <article class="testimonials__card" appScrollReveal="slide-up" [revealDelay]="i * 80">
+          <img
+            class="testimonials__photo"
+            [src]="testimonial.photoUrl"
+            [alt]="'Foto de ' + testimonial.name"
+            width="64"
+            height="64"
+            loading="lazy"
+          />
+          <p class="testimonials__text">"{{ testimonial.text }}"</p>
+          <p class="testimonials__name">{{ testimonial.name }}</p>
+          <p class="testimonials__role">{{ testimonial.role }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

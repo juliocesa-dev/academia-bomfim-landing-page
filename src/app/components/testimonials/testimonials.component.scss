@@ -1,0 +1,60 @@
+@use 'styles/variables' as vars;
+@use 'styles/mixins' as mix;
+
+.testimonials {
+  background-color: vars.$color-bg;
+  @include mix.section-padding;
+}
+
+.testimonials__container {
+  @include mix.container;
+}
+
+.testimonials__title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: vars.$spacing-xl;
+  color: vars.$color-text;
+}
+
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: vars.$spacing-md;
+
+  @include mix.tablet-up {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mix.desktop-up {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.testimonials__card {
+  background-color: vars.$color-surface;
+  border-radius: vars.$radius-lg;
+  padding: vars.$spacing-md;
+  border: 1px solid vars.$color-border;
+  box-shadow: 0 4px 16px rgba(13, 13, 13, 0.06);
+}
+
+.testimonials__photo {
+  border-radius: 50%;
+  margin-bottom: vars.$spacing-sm;
+}
+
+.testimonials__text {
+  color: vars.$color-text-muted;
+  font-size: 0.95rem;
+  margin-bottom: vars.$spacing-sm;
+  min-height: 4.5em;
+}
+
+.testimonials__name {
+  font-weight: 600;
+}
+
+.testimonials__role {
+  color: vars.$color-text-muted;
+  font-size: 0.85rem;
+}

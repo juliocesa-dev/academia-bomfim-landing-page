@@ -1,0 +1,26 @@
+<section class="plan" id="planos">
+  <div class="plan__container">
+    <h2 class="plan__title" appScrollReveal="fade-in">Nosso plano</h2>
+    <p class="plan__subtitle" appScrollReveal="fade-in">Simples, direto, sem letra miúda.</p>
+
+    <div class="plan__card" appScrollReveal="slide-up">
+      <h3 class="plan__name">{{ plan.name }}</h3>
+      <p class="plan__price">
+        {{ plan.price }}<span class="plan__period">{{ plan.period }}</span>
+      </p>
+      <ul class="plan__features">
+        @for (feature of plan.features; track feature) {
+          <li>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+            {{ feature }}
+          </li>
+        }
+      </ul>
+      <a class="plan__cta" [href]="ctaUrl" target="_blank" rel="noopener" aria-label="Quero esse plano, falar no WhatsApp">
+        {{ plan.ctaLabel }}
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+<section class="gallery" id="galeria">
+  <div class="gallery__container">
+    <h2 class="gallery__title" appScrollReveal="fade-in">Conheça nossa estrutura</h2>
+    <p class="gallery__subtitle" appScrollReveal="fade-in">Um espaço pensado para o seu treino.</p>
+
+    <div class="gallery__grid">
+      @for (image of images; track image.thumbUrl; let i = $index) {
+        <button
+          class="gallery__item"
+          type="button"
+          appScrollReveal="slide-up"
+          [revealDelay]="i * 60"
+          (click)="open(i)"
+          [attr.aria-label]="'Ampliar imagem: ' + image.alt"
+        >
+          <img [src]="image.thumbUrl" [alt]="image.alt" loading="lazy" width="600" height="450" />
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+@if (selectedIndex() !== null) {
+  @let index = selectedIndex()!;
+  <div
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="images[index].alt"
+    (click)="close()"
+  >
+    <button class="lightbox__close" type="button" aria-label="Fechar" (click)="close()">&times;</button>
+
+    <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Imagem anterior" (click)="prev($event)">
+      &#8249;
+    </button>
+
+    <img
+      class="lightbox__image"
+      [src]="images[index].fullUrl"
+      [alt]="images[index].alt"
+      (click)="$event.stopPropagation()"
+    />
+
+    <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Próxima imagem" (click)="next($event)">
+      &#8250;
+    </button>
+  </div>
+}
